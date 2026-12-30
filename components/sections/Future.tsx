@@ -13,7 +13,7 @@ export function Future() {
             ))}
           </ul>
         </div>
-        <img src="renders/detail-teardown.webp" alt="The SoleSwap shoe taken apart: upper, frame, sole and tread" loading="lazy" className="mx-auto w-full max-w-[720px]" />
+        <img src="renders/detail-teardown.webp" alt="The SoleSwap shoe taken apart: upper, frame, sole and tread" width={1200} height={1200} loading="lazy" className="mx-auto h-auto w-full max-w-[720px]" />
       </div>
     </section>
   );

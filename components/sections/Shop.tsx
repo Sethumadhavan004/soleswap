@@ -38,7 +38,7 @@ export function Shop() {
                 <li key={s.id}>
                   <button type="button" aria-pressed={dark} disabled={on} onClick={() => o.toggle(s.id)} aria-label={`${s.name} sole, ${on ? "on the shoe, included" : state}`}
                     className={`group block w-full overflow-hidden px-2 pt-3 pb-3 transition-colors duration-300 disabled:cursor-default sm:px-4 ${dark ? "tile-on text-paper" : "bg-[#e4e4e8] text-ink hover:bg-paper"}`}>
-                    <img src={`renders/alone-${s.id.toLowerCase()}.webp`} alt="" loading="lazy" className={`mx-auto w-full max-w-[230px] transition-transform duration-500 ${dark ? "-translate-y-1 -rotate-6 scale-105" : "group-hover:-translate-y-1"}`} />
+                    <img src={`renders/alone-${s.id.toLowerCase()}.webp`} alt="" width={900} height={420} loading="lazy" className={`mx-auto h-auto w-full max-w-[230px] transition-transform duration-500 ${dark ? "-translate-y-1 -rotate-6 scale-105" : "group-hover:-translate-y-1"}`} />
                     <span className="mt-2 flex flex-col text-left xl:flex-row xl:items-baseline xl:justify-between"><span className="head text-[15px] sm:text-lg">{s.name}</span><span className={`text-[14px] font-semibold sm:text-base ${dark ? "text-lime" : ""}`}>{state}</span></span>
                   </button>
                 </li>

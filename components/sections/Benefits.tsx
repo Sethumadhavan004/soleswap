@@ -26,9 +26,9 @@ export function Benefits() {
               <span className="display mt-3 block text-[clamp(2rem,4.6vw,3.9rem)]">{rupees(PRICE.pair + solesPrice(2))}</span>
             </figcaption>
             <div className="my-auto grid justify-items-center gap-5 pt-6">
-              <img src="renders/alone-upper.webp" alt="One SoleSwap upper" loading="lazy" className="w-[62%]" />
+              <img src="renders/alone-upper.webp" alt="One SoleSwap upper" width={900} height={560} loading="lazy" className="h-auto w-[62%]" />
               <div className="grid w-full grid-cols-3 gap-3">
-                {soles.map((s) => <img key={s.id} src={`renders/alone-${s.id.toLowerCase()}.webp`} alt={`${s.name} sole`} loading="lazy" className="w-full" />)}
+                {soles.map((s) => <img key={s.id} src={`renders/alone-${s.id.toLowerCase()}.webp`} alt={`${s.name} sole`} width={900} height={420} loading="lazy" className="h-auto w-full" />)}
               </div>
             </div>
           </figure>
