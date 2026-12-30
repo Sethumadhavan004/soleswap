@@ -92,7 +92,7 @@ export function Stage() {
           <section className="scene" data-on={stage === 1} inert={stage !== 1} aria-labelledby="tech-title">
             <div className="wrap grid h-full grid-rows-[auto_1fr_auto] gap-3 pt-4 pb-4 land:grid-cols-[minmax(230px,34%)_1fr] land:grid-rows-[1fr_auto] land:gap-x-10 land:py-[4svh]">
               <div className="land:self-center">
-                <h2 id="tech-title" className="display text-[clamp(1.5rem,min(4.4vw,9svh),3.8rem)]">It comes apart.</h2>
+                <h2 id="tech-title" className="speed text-[clamp(2.6rem,min(7.6vw,16svh),6.6rem)]">It comes apart.</h2>
                 <ul className="mt-[2.5svh] hidden land:block">
                   {parts.map((p) => (
                     <li key={p.id} className="border-t border-white/20">
@@ -130,7 +130,7 @@ export function Stage() {
           {/* SECTION 3: COLOUR STUDIO */}
           <section className="scene" data-on={stage === 2} inert={stage !== 2} aria-labelledby="colour-title" style={{ color: ink, "--focus": ink } as React.CSSProperties}>
             <div className="wrap grid h-full grid-rows-[auto_1fr_auto] gap-2 pt-[3svh] pb-5 text-center land:pb-[4svh]">
-              <h2 id="colour-title" className="display text-[clamp(1.6rem,min(5.4vw,9svh),4.6rem)] land:whitespace-nowrap land:text-[clamp(1.4rem,min(4.3vw,10svh),4.6rem)]">THREE COLOURS. YOUR CHOICE.</h2>
+              <h2 id="colour-title" className="craft text-[clamp(2.1rem,min(8.4vw,9svh),4.8rem)] land:whitespace-nowrap land:text-[clamp(1.8rem,min(5.4vw,11svh),5.4rem)]">Three colours. Your choice.</h2>
               <div data-slot="2" className="min-h-0" />
               <div className="mx-auto grid w-full max-w-[900px] gap-2 land:grid-cols-[1fr_auto]">
                 <div role="radiogroup" aria-label="Colour mode" className="grid grid-cols-3 gap-2">

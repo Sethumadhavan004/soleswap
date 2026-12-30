@@ -4,6 +4,9 @@ import { Stage } from "@/components/Stage";
 import { Looks } from "@/components/sections/Looks";
 import { Details } from "@/components/sections/Details";
 import { Week } from "@/components/sections/Week";
+import { Shop } from "@/components/sections/Shop";
+import { Get } from "@/components/sections/Get";
+import { OrderSheet } from "@/components/OrderSheet";
 import { Why } from "@/components/sections/Why";
 import { Benefits } from "@/components/sections/Benefits";
 import { Company } from "@/components/sections/Company";
@@ -25,6 +28,9 @@ export default function Page() {
         </div>
         <Details />
         <Week />
+        {/* Then buy it */}
+        <Shop />
+        <Get />
         {/* Read about it after */}
         <Why />
         <Benefits />
@@ -34,6 +40,7 @@ export default function Page() {
         <Join />
       </main>
       <Footer />
+      <OrderSheet />
     </>
   );
 }

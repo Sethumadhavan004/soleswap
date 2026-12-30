@@ -23,31 +23,31 @@ export function Company() {
   return (
     <section id="company" className="band bg-coal" aria-labelledby="company-title">
       <div className="wrap">
-        <h2 id="company-title" className="display h2 max-w-[16ch]">WE ARE REIMAGINING FOOTWEAR.</h2>
-        <p ref={intro} className="head mt-10 max-w-[38ch] text-[clamp(1.35rem,2.9vw,2.4rem)] !leading-[1.22]">
+        <h2 id="company-title" className="craft h2 max-w-[13ch]">We are reimagining footwear.</h2>
+        <p ref={intro} className="mt-10 max-w-[38ch] font-semibold text-[clamp(1.35rem,2.9vw,2.4rem)] !leading-[1.22]">
           {company.intro.split(" ").map((w, i) => <span key={i}>{w} </span>)}
         </p>
 
         <div className="mt-16 grid md:mt-24 md:grid-cols-2">
           <div className="bg-violet p-[clamp(24px,4vw,56px)] text-ink">
-            <h3 className="display text-[clamp(1.8rem,4vw,3.25rem)]">Vision</h3>
+            <h3 className="craft text-[clamp(2.4rem,5vw,4.2rem)]">Vision</h3>
             <p className="mt-5 max-w-[42ch] text-lg font-medium">{company.vision}</p>
           </div>
           <div className="bg-paper p-[clamp(24px,4vw,56px)] text-ink">
-            <h3 className="display text-[clamp(1.8rem,4vw,3.25rem)]">Mission</h3>
+            <h3 className="craft text-[clamp(2.4rem,5vw,4.2rem)]">Mission</h3>
             <p className="mt-5 max-w-[42ch] text-lg font-medium">{company.mission}</p>
           </div>
         </div>
 
         <div className="mt-16 grid gap-x-16 gap-y-14 md:mt-24 lg:grid-cols-2">
           <div>
-            <h3 className="display text-[clamp(1.5rem,3vw,2.5rem)]">Objectives</h3>
+            <h3 className="craft text-[clamp(2rem,3.6vw,3rem)]">Objectives</h3>
             <ul className="mt-6">
               {company.objectives.map((o) => <li key={o} className="border-t border-white/25 py-3.5 text-lg leading-snug">{o}</li>)}
             </ul>
           </div>
           <div>
-            <h3 className="display text-[clamp(1.5rem,3vw,2.5rem)]">Core values</h3>
+            <h3 className="craft text-[clamp(2rem,3.6vw,3rem)]">Core values</h3>
             <dl className="mt-6">
               {company.values.map((v) => (
                 <div key={v.name} className="grid gap-x-6 border-t border-white/25 py-3.5 sm:grid-cols-[210px_1fr]">

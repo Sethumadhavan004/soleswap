@@ -21,7 +21,7 @@ export function Autopilot() {
     const start = { t: 0 }; let last = 0, count = 0;
     const id = window.setInterval(() => {
       const s = useShoe.getState(), now = performance.now();
-      if (!s.ready || document.hidden) { last = now; return; }
+      if (!s.ready || document.hidden || document.querySelector("dialog[open]")) { last = now; return; }
       if (!start.t) { start.t = now; last = now + 250; return; }
       if (now - s.touched < 9000) { last = now; return; }
       const show = document.querySelector("[data-autoplay]")!, r = show.getBoundingClientRect();

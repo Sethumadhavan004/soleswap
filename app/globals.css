@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/sofia-sans-extra-condensed/wght-italic.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource/permanent-marker/latin.css";
 
 /* "land" = the screen is wide enough to put words beside the shoe. "short" = little height, e.g. a laptop side panel. */
 @custom-variant land (@media (min-width: 600px) and (min-aspect-ratio: 11/10));
@@ -12,12 +16,18 @@
   --color-violet: #9b5cff;
   --color-paper: #ffffff;
   --color-sand: #d3bd9b;
-  --font-sans: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* Five voices. Each has one job, and neighbouring sections never share a headline face. */
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;            /* reading, buttons, labels */
+  --font-wide: "Archivo Variable", "Arial Black", Arial, sans-serif;                       /* the brand: logo, prices */
+  --font-speed: "Sofia Sans Extra Condensed Variable", "Arial Narrow", Impact, sans-serif; /* energy: looks, week, stores */
+  --font-craft: "Fraunces Variable", Georgia, serif;                                       /* detail, colour, company */
+  --font-hand: "Permanent Marker", "Comic Sans MS", cursive;                               /* notes, like a shop sign */
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 64px; color-scheme: dark; }
 :root { --look-field: #9b5cff; --look-ink: #090909; }
+  html:has(dialog[open]) { overflow: hidden; }
   body { margin: 0; background: var(--color-coal); color: var(--color-paper); font-size: 17px; line-height: 1.55; overflow-x: clip; }
   button, a { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
@@ -28,13 +38,25 @@
 
 @layer components {
   /* Display type: the widest, heaviest cut of Archivo */
-  .display { font-stretch: 125%; font-weight: 880; line-height: 0.95; letter-spacing: -0.025em; }
-  .head { font-stretch: 112%; font-weight: 760; line-height: 1.1; letter-spacing: -0.01em; }
+  .display { font-family: var(--font-wide); font-stretch: 125%; font-weight: 880; line-height: 0.95; letter-spacing: -0.025em; }
+  .head { font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; }
+  .speed { font-family: var(--font-speed); font-style: italic; font-weight: 900; line-height: .86; letter-spacing: -0.012em; text-transform: uppercase; }
+  .craft { font-family: var(--font-craft); font-style: italic; font-weight: 620; line-height: 1; letter-spacing: -0.022em; word-spacing: .08em; }
+  .hand { font-family: var(--font-hand); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
   .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
   .band { padding-block: clamp(72px, 10vw, 148px); }
   .h2 { font-size: clamp(2.1rem, 5.6vw, 4.75rem); }
+  .h2.speed { font-size: clamp(3.9rem, 10.5vw, 9rem); }
+  .h2.craft { font-size: clamp(2.7rem, 7.4vw, 6.5rem); }
+  .h2.hand { font-size: clamp(2.5rem, 6.4vw, 5.6rem); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; font-stretch: 112%; font-weight: 760; font-size: 15px; line-height: 1.1; text-align: center; transition: background-color .2s, color .2s, transform .15s; }
+  /* The headline whose typeface follows the sole. Every face is scaled to fill the same line. */
+  .swap-line { display: inline-block; white-space: nowrap; transform-origin: 0 50%; }
+  .t-court { font: 880 1em/1.04 var(--font-wide); font-stretch: 125%; letter-spacing: -0.025em; }
+  .t-runner { font: italic 900 1.5em/.693 var(--font-speed); letter-spacing: -0.01em; text-transform: uppercase; }
+  .t-trail { font: 400 1.08em/.963 var(--font-hand); letter-spacing: -0.01em; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; font-weight: 700; letter-spacing: 0; font-size: 15px; line-height: 1.1; text-align: center; transition: background-color .2s, color .2s, transform .15s; }
   .btn:active { transform: translateY(2px); }
   .btn-lime { background: var(--color-lime); color: var(--color-ink); }
   .btn-lime:hover { background: #fff; }
@@ -48,11 +70,33 @@
   .field { background: var(--look-field); color: var(--look-ink); transition: background-color .7s, color .7s; --focus: var(--look-ink); }
 
   /* The wordmark has a sole. One cut across the letters, bottom part shifted and coloured on its own. */
-  .mark { position: relative; display: block; white-space: nowrap; font-stretch: 125%; font-weight: 900; line-height: .74; letter-spacing: -0.045em; }
+  .mark { position: relative; display: block; white-space: nowrap; font-family: var(--font-wide); font-stretch: 125%; font-weight: 900; line-height: .74; letter-spacing: -0.045em; }
   .mark > span { display: block; padding-block: .06em .03em; }
   .mark .m-upper { clip-path: inset(0 -1em 37.5% -1em); color: var(--upper, #fff); transition: color 1s; }
   .mark .m-sole { position: absolute; inset: 0; clip-path: inset(67% -1em -0.1em -1em); color: var(--sole, var(--color-lime)); transform: translateX(.085em); }
   .mark .m-sole b { display: block; font-weight: inherit; }
+
+  /* Digits that roll. Each one is a strip of 0 to 9 behind a one-digit window. */
+  .price { font-variant-numeric: tabular-nums; line-height: 1; }
+  .mark.price > span { padding: 0; }
+  .mark.price .m-upper { clip-path: inset(0 -1em 39% -1em); }
+  .mark.price .m-sole { clip-path: inset(65% -1em -.2em -1em); }
+  .price > .m-upper, .price > .m-sole { display: flex; }
+  .price .roll { display: block; height: 1lh; overflow: hidden; }
+  .price .roll > span { display: block; transition: transform .7s cubic-bezier(.3, 1.25, .4, 1); }
+  .price .roll i { display: block; height: 1lh; font-style: normal; }
+
+  .sheet { position: fixed; inset: 0 0 0 auto; width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; transform: translateX(100%); transition: transform .45s cubic-bezier(.7, 0, .2, 1), overlay .45s allow-discrete, display .45s allow-discrete; }
+  .sheet[open] { transform: none; }
+  @starting-style { .sheet[open] { transform: translateX(100%); } }
+  .sheet::backdrop { background: rgb(9 9 9 / .7); }
+
+  .tile-on { background: radial-gradient(70% 62% at 50% 40%, #73737e 0%, #2b2b30 62%, #131315 100%); }
+
+  .route { animation: route 7s linear infinite; }
+  @keyframes route { from { stroke-dashoffset: 90; } to { stroke-dashoffset: -900; } }
+  .ping { transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out infinite; }
+  @keyframes ping { to { transform: scale(4); opacity: 0; } }
 
   .s-drift { animation: s-drift 24s linear infinite; }
   @keyframes s-drift { to { transform: translate(260px, 180px); } }

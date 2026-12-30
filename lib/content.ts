@@ -7,10 +7,28 @@ export const brand = {
   email: "hello@soleswap.example",
 };
 
+/** All prices, in rupees. Every total on the site is worked out from these numbers. */
+export const PRICE = { pair: 3999, oneSole: 599, twoSoles: 999, shipIndia: 0, shipWorld: 1500 };
+export const rupees = (n: number) => "₹" + n.toLocaleString("en-IN");
+/** Soles are cheaper in twos: 1 = 599, 2 = 999, 3 = 999 + 599 */
+export const solesPrice = (n: number) => Math.floor(n / 2) * PRICE.twoSoles + (n % 2) * PRICE.oneSole;
+
+export const sizes = [5, 6, 7, 8, 9, 10, 11];
+export const delivery = { india: "3 to 5 days", world: "7 to 14 days" };
+
+/** Sample addresses for the concept stores. Change them here. */
+export const stores = [
+  { id: "nanganallur", name: "Nanganallur", street: "4th Main Road, Nanganallur", city: "Chennai 600061", hours: "11 am to 9 pm, every day" },
+  { id: "nungambakkam", name: "Nungambakkam", street: "Nungambakkam High Road", city: "Chennai 600034", hours: "11 am to 9 pm, every day" },
+  { id: "bengaluru", name: "Bangalore", street: "100 Feet Road, Indiranagar", city: "Bangalore 560038", hours: "11 am to 9 pm, every day" },
+] as const;
+export type StoreId = (typeof stores)[number]["id"];
+
 export const nav = [
   { href: "#technology", label: "Technology" },
   { href: "#colours", label: "Colours" },
   { href: "#looks", label: "Looks" },
+  { href: "#get", label: "Stores" },
   { href: "#why", label: "Why SoleSwap" },
   { href: "#company", label: "Company" },
   { href: "#future", label: "Future" },
@@ -51,6 +69,7 @@ export const profile = [
   ["Category", "Innovative and smart footwear"],
   ["Two main innovations", "An interchangeable sole system, and three selectable colour modes"],
   ["Colour modes", "Black, White and Beige, chosen with a physical button"],
+  ["Price", `${rupees(PRICE.pair)} for the pair, ${rupees(PRICE.oneSole)} for one more sole, ${rupees(PRICE.twoSoles)} for two`],
   ["Qualities", "Stylish, comfortable, flexible, reusable, designed for durability and everyday use"],
   ["What makes it different", "Three colour modes and an interchangeable sole in one pair, so you get more ways to style it without buying several complete pairs"],
 ] as const;

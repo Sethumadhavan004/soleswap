@@ -1,11 +1,11 @@
-import { benefits, modes, soles } from "@/lib/content";
+import { benefits, modes, PRICE, rupees, soles, solesPrice } from "@/lib/content";
 import { Look } from "../Look";
 
 export function Benefits() {
   return (
     <section id="benefits" className="band bg-[#ececef] text-ink [--focus:#090909]" aria-labelledby="benefits-title">
       <div className="wrap">
-        <h2 id="benefits-title" className="display h2 max-w-[15ch]">MORE THAN JUST A PAIR OF SHOES.</h2>
+        <h2 id="benefits-title" className="speed h2 max-w-[15ch]">More than just a pair of shoes.</h2>
 
         {/* The whole argument as one picture: same nine looks, fewer things to own */}
         <div className="mt-12 grid gap-3 md:mt-16 lg:grid-cols-2">
@@ -13,6 +13,7 @@ export function Benefits() {
             <figcaption>
               <strong className="head block text-2xl">Nine looks, bought separately</strong>
               <span>Nine complete pairs</span>
+              <span className="display mt-3 block text-[clamp(2rem,4.6vw,3.9rem)]">{rupees(9 * PRICE.pair)}</span>
             </figcaption>
             <div className="my-auto grid grid-cols-3 gap-x-2 gap-y-1 pt-6">
               {soles.flatMap((s) => modes.map((m) => <Look key={s.id + m.id} mode={m.id} sole={s.id} className="w-full" />))}
@@ -22,6 +23,7 @@ export function Benefits() {
             <figcaption>
               <strong className="head block text-2xl">Nine looks with SoleSwap</strong>
               <span>One upper with three colour modes, and three soles</span>
+              <span className="display mt-3 block text-[clamp(2rem,4.6vw,3.9rem)]">{rupees(PRICE.pair + solesPrice(2))}</span>
             </figcaption>
             <div className="my-auto grid justify-items-center gap-5 pt-6">
               <img src="renders/alone-upper.webp" alt="One SoleSwap upper" loading="lazy" className="w-[62%]" />

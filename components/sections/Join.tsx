@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { brand, nav } from "@/lib/content";
+import { brand, nav, PRICE, rupees } from "@/lib/content";
 import { useShoe } from "@/lib/store";
 import { Another } from "../Another";
 import { Look } from "../Look";
@@ -36,13 +36,14 @@ export function Join() {
     <section id="join" className="band field" aria-labelledby="join-title">
       <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div>
-          <h2 id="join-title" className="display h2">READY TO SWITCH YOUR STYLE?</h2>
+          <h2 id="join-title" className="speed h2 max-w-[11ch]">Ready to switch your style?</h2>
           <p className="mt-6 text-xl">Be part of the next generation of footwear.</p>
           <Look mode={mode} sole={sole} className="mt-8 w-full max-w-[640px]" />
-          <Another className="btn btn-line mt-4 gap-2.5" />
+          <div className="mt-4 flex flex-wrap gap-2"><a href="#shop" className="btn btn-look">ORDER NOW {rupees(PRICE.pair)}</a><Another className="btn btn-line gap-2.5" /></div>
         </div>
         <div>
           <h3 className="head text-2xl">Join the SoleSwap community</h3>
+          <p className="mt-1">Hear about new soles and colours first.</p>
           <div className="mt-4 min-h-[190px]">
             <AnimatePresence mode="wait" initial={false}>
               {done ? (
@@ -83,13 +84,13 @@ export function Footer() {
       <div className="wrap grid gap-10 pb-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <SMark className="mb-6 w-28" />
-          <p className="head text-2xl">{brand.tagline}</p>
+          <p className="craft text-4xl">{brand.tagline}</p>
           <p className="mt-3 max-w-[40ch] text-white/75">SoleSwap designs, develops, makes and markets footwear that you can change.</p>
         </div>
         <nav aria-label="Footer">
           <ul className="text-white/85">{nav.map((n) => <li key={n.href}><a href={n.href} className="inline-block py-1.5 hover:text-lime">{n.label}</a></li>)}</ul>
         </nav>
-        <p className="text-[15px] text-white/75">SoleSwap is an imaginary company created for a college project. The shoe is a concept model and is not for sale.</p>
+        <p className="text-[15px] text-white/75">SoleSwap is an imaginary company created for a college project. The shoe is a concept model. Its prices, stores and orders are a demo.</p>
       </div>
       <div className="flex justify-center"><Wordmark className="text-[13.4vw]" /></div>
     </footer>
