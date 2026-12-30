@@ -72,10 +72,10 @@ export function OrderSheet() {
                 <div>
                   <label htmlFor="order-store" className="block font-semibold">Store</label>
                   <div className="relative mt-2">
-                    <select id="order-store" value={o.store} onChange={(e) => useOrder.setState({ store: e.target.value as StoreId })} className="head min-h-[60px] w-full cursor-pointer appearance-none rounded-none bg-[#e4e4e8] pr-12 pl-4 text-lg">{stores.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+                    <select id="order-store" value={o.store} onChange={(e) => useOrder.setState({ store: e.target.value as StoreId })} className="head min-h-[60px] w-full cursor-pointer appearance-none rounded-none bg-[#e4e4e8] pr-12 pl-4 text-lg">{stores.map((s) => <option key={s.id} value={s.id}>{s.name}{s.head ? " (head store)" : ""}</option>)}</select>
                     <svg viewBox="0 0 24 24" width="22" height="22" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden><path d="M4 8.500l8 8 8-8" /></svg>
                   </div>
-                  <p className="mt-2 text-[15px]">{storeOf(o.store).street}, {storeOf(o.store).city}</p>
+                  <p className="mt-2 text-[15px]">{storeOf(o.store).near && <strong className="block font-semibold">{storeOf(o.store).near}</strong>}{storeOf(o.store).street}, {storeOf(o.store).city}</p>
                 </div>
               ) : <CountrySelect id="order-country" className="bg-[#e4e4e8]" />}
             </div>

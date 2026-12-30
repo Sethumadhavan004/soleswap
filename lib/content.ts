@@ -16,11 +16,11 @@ export const solesPrice = (n: number) => Math.floor(n / 2) * PRICE.twoSoles + (n
 export const sizes = [5, 6, 7, 8, 9, 10, 11];
 export const delivery = { india: "3 to 5 days", world: "7 to 14 days" };
 
-/** Sample addresses for the concept stores. Change them here. */
+/** Sample addresses for the concept stores. The first one is the head store, and it is open when the page loads. */
 export const stores = [
-  { id: "nanganallur", name: "Nanganallur", street: "4th Main Road, Nanganallur", city: "Chennai 600061", hours: "11 am to 9 pm, every day" },
-  { id: "nungambakkam", name: "Nungambakkam", street: "Nungambakkam High Road", city: "Chennai 600034", hours: "11 am to 9 pm, every day" },
-  { id: "bengaluru", name: "Bangalore", street: "100 Feet Road, Indiranagar", city: "Bangalore 560038", hours: "11 am to 9 pm, every day" },
+  { id: "nungambakkam", name: "Nungambakkam", street: "Nungambakkam High Road", city: "Chennai 600034", near: "Near M.O.P. Vaishnav College for Women", head: true, hours: "11 am to 9 pm, every day" },
+  { id: "nanganallur", name: "Nanganallur", street: "4th Main Road, Nanganallur", city: "Chennai 600061", near: "", head: false, hours: "11 am to 9 pm, every day" },
+  { id: "bengaluru", name: "Bangalore", street: "100 Feet Road, Indiranagar", city: "Bangalore 560038", near: "", head: false, hours: "11 am to 9 pm, every day" },
 ] as const;
 export type StoreId = (typeof stores)[number]["id"];
 

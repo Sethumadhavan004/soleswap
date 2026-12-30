@@ -26,7 +26,7 @@ type Order = {
 };
 
 export const useOrder = create<Order>((set, get) => ({
-  shoe: true, extra: [], size: null, way: "store", store: "nanganallur", country: "IN", open: false,
+  shoe: true, extra: [], size: null, way: "store", store: stores[0].id, country: "IN", open: false,
   setShoe: (shoe) => { const on = useShoe.getState().sole, e = get().extra; set({ shoe, extra: shoe ? e.filter((s) => s !== on) : e.length ? e : [on] }); },
   setCount: (n) => {
     const on = useShoe.getState().sole, { shoe, extra } = get(), rest = [...(shoe ? [] : [on]), ...SOLES].filter((s, i, a) => a.indexOf(s) === i && !extra.includes(s) && !(shoe && s === on));

@@ -38,15 +38,15 @@ export function Get() {
                 <li key={s.id} className="border-t-2 border-white/20 first:border-0">
                   <h3>
                     <button type="button" aria-expanded={on} aria-controls={`store-${s.id}`} onClick={() => useOrder.setState({ store: s.id })} className={`speed flex w-full items-center justify-between gap-3 py-4 text-left text-[clamp(2.7rem,5.2vw,4.9rem)] transition-colors ${on ? "text-lime" : "hover:text-lime"}`}>
-                      {s.name}<svg viewBox="0 0 24 24" width="26" height="26" className={`flex-none transition-transform duration-300 ${on ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden><path d="M4 8.500l8 8 8-8" /></svg>
+                      <span className="flex flex-wrap items-center gap-x-4 gap-y-2">{s.name}{s.head && <span className="hand -rotate-3 bg-violet px-2.5 py-1 text-lg tracking-normal text-ink normal-case not-italic">Head store</span>}</span><svg viewBox="0 0 24 24" width="26" height="26" className={`flex-none transition-transform duration-300 ${on ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden><path d="M4 8.500l8 8 8-8" /></svg>
                     </button>
                   </h3>
                   <motion.div id={`store-${s.id}`} inert={!on} initial={false} animate={{ height: on ? "auto" : 0 }} transition={{ duration: still ? 0 : 0.4, ease: [0.7, 0, 0.2, 1] }} className="overflow-hidden">
-                    <address className="text-lg leading-snug not-italic">{s.street}<br />{s.city}</address>
+                    <address className="text-lg leading-snug not-italic">{s.near && <strong className="block font-semibold">{s.near}</strong>}{s.street}<br />{s.city}</address>
                     <p className="mt-1 text-white/75">{s.hours}</p>
                     <div className="flex flex-wrap gap-2 pt-4 pb-6">
                       <button type="button" onClick={() => useOrder.setState({ way: "store", open: true })} className="btn btn-lime">PICK UP HERE</button>
-                      <a href={mapUrl(`${s.street}, ${s.city}`)} target="_blank" rel="noopener noreferrer" className="btn btn-line">SEE THE AREA ON A MAP</a>
+                      <a href={mapUrl(s.near ? `${s.near.replace("Near ", "")}, ${s.city}` : `${s.street}, ${s.city}`)} target="_blank" rel="noopener noreferrer" className="btn btn-line">SEE THE AREA ON A MAP</a>
                     </div>
                   </motion.div>
                 </li>
